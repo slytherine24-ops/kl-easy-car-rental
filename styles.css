@@ -223,6 +223,15 @@ dialog p { margin-top: 7px; color: var(--muted); }
 .stat-row dd { margin: 0; color: #fff; font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; }
 .perks { padding-block: 56px 8px; }
 .perks h2 { margin-bottom: 22px; }
+.rates { padding-block: 62px 0; }
+.rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.rate-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--corner); overflow: hidden; }
+.rate-table th, .rate-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.rate-table thead th { background: #f1f6ee; font-size: .9rem; }
+.rate-table tbody th { font-weight: 600; }
+.rate-table td { font-weight: 750; white-space: nowrap; }
+.rate-note { margin-top: 9px; color: var(--muted); font-size: .82rem; }
+@media (max-width: 900px) { .rate-grid { grid-template-columns: 1fr; } }
 .perk-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .perk-card { padding: 20px; border: 1px solid var(--line); border-radius: var(--corner); background: #fff; }
 .perk-card svg { color: var(--green); margin-bottom: 12px; }

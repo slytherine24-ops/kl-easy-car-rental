@@ -86,5 +86,5 @@ const Pricing = (() => {
     return `RM${result.total.toFixed(2)} (diskaun ${result.percent}%)`;
   }
 
-  return Object.freeze({ quote, describe, rentalDays });
+  return Object.freeze({ quote, describe, rentalDays, weekdayRate: BASE_RATES.weekday });
 })();

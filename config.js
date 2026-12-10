@@ -1,9 +1,13 @@
 'use strict';
 
-/** Satu sumber untuk nombor WhatsApp. Tukar nombor di sini sahaja. */
+/**
+ * Satu sumber untuk nombor WhatsApp dan mesej pertanyaan.
+ * Tukar di sini sahaja.
+ */
 const SiteConfig = Object.freeze({
   whatsappNumber: '60148117695',
   whatsappDisplay: '014-811 7695',
+  inquiryText: 'Salam, saya nak tanya tentang sewa kereta di KL Easy Car Rental @ Nestville. Boleh bantu?',
 });
 
 /**
@@ -16,7 +20,7 @@ function whatsappUrl(text) {
 }
 
 for (const link of document.querySelectorAll('a[data-wa]')) {
-  link.href = whatsappUrl(link.dataset.waText);
+  link.href = whatsappUrl(link.dataset.waText || SiteConfig.inquiryText);
 }
 
 for (const node of document.querySelectorAll('[data-wa-display]')) {

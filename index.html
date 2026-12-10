@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#10271e">
   <meta name="description" content="Sewa Perodua Axia atau Bezza dengan KL Easy Car Rental @ Nestville. Sewa harian dan mingguan di Kuala Lumpur, bermula RM110 sehari.">
   <title>KL Easy Car Rental @ Nestville | Kereta Sewa Kuala Lumpur</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ms_MY">
+  <meta property="og:site_name" content="KL Easy Car Rental @ Nestville">
+  <meta property="og:title" content="KL Easy Car Rental @ Nestville | Kereta Sewa Kuala Lumpur">
+  <meta property="og:description" content="Sewa Perodua Axia atau Bezza di Kuala Lumpur. Bermula RM110 sehari.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CarRental","name":"KL Easy Car Rental @ Nestville","description":"Sewa Perodua Axia dan Bezza harian dan mingguan di Kuala Lumpur.","telephone":"+60148117695","priceRange":"RM110+","address":{"@type":"PostalAddress","addressLocality":"Kuala Lumpur","addressCountry":"MY"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap">
@@ -14,6 +20,7 @@
   <script src="./config.js" defer></script>
   <script src="./pricing.js" defer></script>
   <script src="./booking.js" defer></script>
+  <script src="./reviews.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#utama">Langkau ke kandungan</a>
@@ -26,7 +33,7 @@
       <nav aria-label="Navigasi utama">
         <a href="#kereta">Kereta</a><a href="#cara-tempah">Cara tempah</a><a href="#ulasan">Ulasan</a><a href="#lokasi">Lokasi</a><a href="#soalan">Soalan lazim</a>
       </nav>
-      <a class="button header-chat" data-wa data-wa-text="Salam, saya nak tanya tentang sewa kereta di KL Easy Car Rental @ Nestville. Boleh bantu?" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> WhatsApp</a>
+      <a class="button header-chat" href="https://wa.me/60148117695" data-wa target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> WhatsApp</a>
     </div>
   </header>
   <main id="utama">
@@ -35,7 +42,7 @@
         <p class="eyebrow hero-location"><span class="pin" aria-hidden="true"></span>Kuala Lumpur · Ambil di Nestville</p>
         <h1 id="hero-title">Kereta sewa mudah<br>di Kuala Lumpur.</h1>
         <p class="hero-description">Sewa Axia atau Bezza pandu sendiri untuk urusan kerja, perjalanan keluarga atau percutian. Pilihan harian dan mingguan.</p>
-        <div class="hero-rate"><span>Dari</span> <strong>RM110</strong> <span>/ hari</span></div>
+        <div class="hero-rate"><span>Dari</span> <strong data-rate-weekday>RM110</strong> <span>/ hari</span></div>
       </div>
     </section>
     <div class="shell booking-wrap" id="tempah">
@@ -62,7 +69,7 @@
       </div>
       <div class="fleet-grid">
         <article class="car-card">
-          <div class="car-photo"><img src="./assets/axia-x-2025.webp" width="768" height="400" alt="Ilustrasi Perodua Axia 1.0 X tahun 2025 berwarna perak" loading="lazy"><span class="car-type">Hatchback</span></div>
+          <div class="car-photo"><img src="./assets/axia-x-2025.webp" width="768" height="400" alt="Perodua Axia 1.0 X tahun 2025 berwarna perak, contoh model" loading="lazy"><span class="car-type">Hatchback</span></div>
           <div class="car-content">
             <h3>Perodua Axia 1.0 X (2025)</h3>
             <p>Kereta kompak untuk urusan harian di bandar.</p>
@@ -70,7 +77,7 @@
           </div>
         </article>
         <article class="car-card">
-          <div class="car-photo"><img src="./assets/bezza.webp" width="768" height="400" alt="Ilustrasi Perodua Bezza dari sudut hadapan" loading="lazy"><span class="car-type">Sedan</span></div>
+          <div class="car-photo"><img src="./assets/bezza.webp" width="768" height="400" alt="Perodua Bezza 1.0 G dari sudut hadapan, contoh model" loading="lazy"><span class="car-type">Sedan</span></div>
           <div class="car-content">
             <h3>Perodua Bezza 1.0 G</h3>
             <p>Ruang but untuk bagasi dan perjalanan keluarga.</p>
@@ -78,7 +85,7 @@
           </div>
         </article>
       </div>
-      <p class="photo-note">Gambar kereta adalah ilustrasi model.</p>
+      <p class="photo-note">Gambar sebagai contoh model. Warna dan rupa sebenar unit mungkin berbeza.</p>
     </section>
     <section class="how" id="cara-tempah" aria-labelledby="how-title">
       <div class="shell how-inner">
@@ -95,79 +102,94 @@
         <h2 id="location-title">Lokasi pengambilan</h2>
         <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Nestville+Kuala+Lumpur" target="_blank" rel="noopener noreferrer">Buka di Google Maps (tab baharu)</a>
       </div>
-      <iframe class="map" title="Peta lokasi pengambilan di Nestville, Kuala Lumpur" src="https://maps.google.com/maps?q=Nestville%20Kuala%20Lumpur&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe class="map" title="Peta lokasi pengambilan di Nestville, Kuala Lumpur" src="https://www.google.com/maps?q=Nestville%20Kuala%20Lumpur&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
-    <section class="reviews" id="ulasan" aria-labelledby="reviews-title">
+<section class="reviews" id="ulasan" aria-labelledby="reviews-title">
       <div class="shell">
         <div class="section-heading">
           <h2 id="reviews-title">Ulasan pelanggan</h2>
-          <p class="review-total"><strong>166</strong><span>ulasan tetamu di TREVO<small>Rekod Disember 2026</small></span></p>
+          <div class="review-summary">
+            <p class="review-total"><strong>166</strong><span>ulasan tetamu di TREVO<small>Rekod Disember 2026</small></span></p>
+            <div class="review-rating" role="img" aria-label="Purata 4.9 daripada 5 bintang, dikira daripada 155 ulasan dipaparkan">
+              <span class="review-avg" aria-hidden="true">4.9</span>
+              <span class="review-avg-note" aria-hidden="true">daripada 5 · dikira daripada 155 ulasan dipaparkan</span>
+            </div>
+            <ul class="review-bars" aria-label="Agihan bintang">
+              <li><span>5 bintang</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:max(96.1%,4px)"></span></span><span class="bar-count">149</span></li>
+              <li><span>4 bintang</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:max(2.6%,4px)"></span></span><span class="bar-count">4</span></li>
+              <li><span>3 bintang</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:max(0.6%,4px)"></span></span><span class="bar-count">1</span></li>
+              <li><span>2 bintang</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:max(0.6%,4px)"></span></span><span class="bar-count">1</span></li>
+              <li><span>1 bintang</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:0.0%"></span></span><span class="bar-count">0</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="review-grid">
-          <figure class="review-card">
+        <div class="review-carousel">
+          <div class="review-controls">
+            <button class="button secondary review-prev" type="button" aria-label="Ulasan sebelumnya">&lsaquo;</button>
+            <button class="button secondary review-toggle" type="button" aria-pressed="false">Jeda</button>
+            <button class="button secondary review-next" type="button" aria-label="Ulasan seterusnya">&rsaquo;</button>
+          </div>
+          <div class="review-track" tabindex="0" role="region" aria-label="Senarai ulasan pelanggan">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good”</p></blockquote>
             <figcaption><strong>N. A. T.</strong><time datetime="2026-12">Dis 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good”</p></blockquote>
             <figcaption><strong>A. M. J.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good”</p></blockquote>
             <figcaption><strong>S. M. T.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“Good and convenient”</p></blockquote>
             <figcaption><strong>N. F. H.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good”</p></blockquote>
             <figcaption><strong>M. S.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good service”</p></blockquote>
             <figcaption><strong>Y. R.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“nice”</p></blockquote>
             <figcaption><strong>C. L. K.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“good host and car is very clean and well maintained”</p></blockquote>
             <figcaption><strong>M. S.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“Easy and smooth service rendered.”</p></blockquote>
             <figcaption><strong>R. L.</strong><time datetime="2026-11">Nov 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“the host is nice and fast response”</p></blockquote>
             <figcaption><strong>R. S.</strong><time datetime="2026-10">Okt 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“perfect”</p></blockquote>
             <figcaption><strong>J. M.</strong><time datetime="2026-10">Okt 2026</time></figcaption>
           </figure>
-          <figure class="review-card">
+            <figure class="review-card">
             <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
             <blockquote><p>“easy”</p></blockquote>
             <figcaption><strong>N. M. H.</strong><time datetime="2026-10">Okt 2026</time></figcaption>
           </figure>
-        </div>
-        <details class="more-reviews">
-          <summary><span class="more-show">Lihat 154 ulasan lagi</span><span class="more-hide">Tutup ulasan tambahan</span></summary>
-          <div class="review-grid">
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“excellent service”</p></blockquote>
@@ -234,11 +256,6 @@
               <figcaption><strong>C. S. C.</strong><time datetime="2026-07">Jul 2026</time></figcaption>
             </figure>
             <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>J. F.</strong><time datetime="2026-07">Jul 2026</time></figcaption>
-            </figure>
-            <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good host”</p></blockquote>
               <figcaption><strong>K. T. C. Z.</strong><time datetime="2026-07">Jul 2026</time></figcaption>
@@ -264,11 +281,6 @@
               <figcaption><strong>S. M.</strong><time datetime="2026-06">Jun 2026</time></figcaption>
             </figure>
             <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>I. I. K.</strong><time datetime="2026-06">Jun 2026</time></figcaption>
-            </figure>
-            <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good”</p></blockquote>
               <figcaption><strong>N. A. M.</strong><time datetime="2026-05">Mei 2026</time></figcaption>
@@ -292,11 +304,6 @@
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good host and clean car”</p></blockquote>
               <figcaption><strong>N. D.</strong><time datetime="2026-04">Apr 2026</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>F. F.</strong><time datetime="2026-03">Mac 2026</time></figcaption>
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
@@ -375,11 +382,6 @@
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>N. A.</strong><time datetime="2025-12">Dis 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“great”</p></blockquote>
               <figcaption><strong>U. K.</strong><time datetime="2025-11">Nov 2025</time></figcaption>
             </figure>
@@ -451,7 +453,6 @@
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“Good Services. kereta bersih. owner kereta pun ok.”</p></blockquote>
-              <p class="review-note">Petikan yang kelihatan dalam lampiran.</p>
               <figcaption><strong>N. G.</strong><time datetime="2025-09">Sep 2025</time></figcaption>
             </figure>
             <figure class="review-card">
@@ -581,11 +582,6 @@
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>O. Y. C.</strong><time datetime="2025-06">Jun 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good”</p></blockquote>
               <figcaption><strong>D. H. S. C.</strong><time datetime="2025-06">Jun 2025</time></figcaption>
             </figure>
@@ -633,11 +629,6 @@
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good condition and clean”</p></blockquote>
               <figcaption><strong>W. S. M.</strong><time datetime="2025-05">Mei 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>M. A.</strong><time datetime="2025-05">Mei 2025</time></figcaption>
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
@@ -691,11 +682,6 @@
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>C. H. C.</strong><time datetime="2025-04">Apr 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“nice car friendly owner overall good recommended”</p></blockquote>
               <figcaption><strong>S. F. H.</strong><time datetime="2025-04">Apr 2025</time></figcaption>
             </figure>
@@ -718,11 +704,6 @@
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“good”</p></blockquote>
               <figcaption><strong>M. H.</strong><time datetime="2025-04">Apr 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>N. A. L. O.</strong><time datetime="2025-04">Apr 2025</time></figcaption>
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
@@ -775,11 +756,6 @@
               <figcaption><strong>A. W.</strong><time datetime="2025-03">Mac 2025</time></figcaption>
             </figure>
             <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>A. A. T. I.</strong></figcaption>
-            </figure>
-            <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“great &amp; clean car”</p></blockquote>
               <figcaption><strong>M. S. A. S.</strong><time datetime="2025-02">Feb 2025</time></figcaption>
@@ -828,11 +804,6 @@
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“Good”</p></blockquote>
               <figcaption><strong>E. P.</strong><time datetime="2025-01">Jan 2025</time></figcaption>
-            </figure>
-            <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <p class="review-note">Komen tidak kelihatan dalam lampiran.</p>
-              <figcaption><strong>S. F. H.</strong><time datetime="2025-01">Jan 2025</time></figcaption>
             </figure>
             <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
@@ -910,12 +881,6 @@
               <figcaption><strong>L. E. L.</strong><time datetime="2024-11">Nov 2024</time></figcaption>
             </figure>
             <figure class="review-card">
-              <span class="review-note">Penilaian tidak kelihatan</span>
-              <blockquote><p>“good”</p></blockquote>
-              <p class="review-note">Petikan yang kelihatan dalam lampiran.</p>
-              <figcaption><strong>A. L. K. Y.</strong><time datetime="2024-11">Nov 2024</time></figcaption>
-            </figure>
-            <figure class="review-card">
               <span class="review-stars" role="img" aria-label="5 daripada 5 bintang">★★★★★</span>
               <blockquote><p>“mantap”</p></blockquote>
               <figcaption><strong>M. S.</strong><time datetime="2024-11">Nov 2024</time></figcaption>
@@ -941,15 +906,15 @@
               <figcaption><strong>M. A. A. B.</strong><time datetime="2024-10">Okt 2024</time></figcaption>
             </figure>
           </div>
-        </details>
+        </div>
       </div>
     </section>
     <section class="shell faq" id="soalan" aria-labelledby="faq-title">
       <div><p class="eyebrow">Sebelum menyewa</p><h2 id="faq-title">Soalan lazim</h2></div>
       <div class="questions">
-        <details><summary>Berapa kadar sewa kereta?</summary><p>Kadar harian bermula RM110. Hubungi kami untuk harga mengikut model, tarikh dan tempoh sewa, termasuk pilihan sewa mingguan.</p></details>
+        <details><summary>Berapa kadar sewa kereta?</summary><p>Kadar harian bermula <span data-rate-weekday>RM110</span>. Hubungi kami untuk harga mengikut model, tarikh dan tempoh sewa, termasuk pilihan sewa mingguan.</p></details>
         <details><summary>Di mana saya boleh ambil kereta?</summary><p>Pengambilan di Nestville, Kuala Lumpur. Lokasi serahan dan masa akan dikongsikan melalui WhatsApp.</p></details>
-        <details><summary>Bagaimana pakej perbatuan dan minyak berfungsi?</summary><p>Had perbatuan mengikut pakej sewa. Caj tambahan dikenakan jika melebihi had yang dipersetujui. Pulangkan kereta dengan paras minyak yang sama seperti semasa pengambilan.</p></details>
+        <details><summary>Bagaimana pakej perbatuan dan minyak berfungsi?</summary><p>Had perbatuan dan caj tambahan dinyatakan dalam sebut harga. Sila hubungi kami melalui WhatsApp untuk butiran. Pulangkan kereta dengan paras minyak yang sama seperti semasa pengambilan.</p></details>
         <details><summary>Apakah syarat penggunaan kereta?</summary><p>Jaga kebersihan kereta sepanjang sewaan. Merokok dan membawa haiwan peliharaan di dalam kereta dilarang. Syarat lain akan disahkan semasa tempahan.</p></details>
         <details><summary>Siapa yang layak menerima rebat RM10?</summary><p>Rebat RM10 ditawarkan kepada pemilik unit Residensi Alamanda. Maklumkan kepada kami semasa membuat pertanyaan.</p></details>
       </div>
@@ -958,12 +923,13 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <div><a class="brand" href="#utama"><span class="brand-mark" aria-hidden="true">KL</span><span>KL Easy Car Rental<small>@ Nestville</small></span></a><p>Kuala Lumpur, Malaysia</p></div>
-      <div class="footer-contact"><span>Pertanyaan tempahan</span><a data-wa target="_blank" rel="noopener noreferrer">WhatsApp · <span data-wa-display></span></a></div>
+      <div class="footer-contact"><span>Pertanyaan tempahan</span><a href="https://wa.me/60148117695" data-wa target="_blank" rel="noopener noreferrer">WhatsApp · <span data-wa-display></span></a></div>
     </div>
   </footer>
   <div class="mobile-bar">
-    <a class="button primary" data-wa data-wa-text="Salam, saya nak tanya tentang sewa kereta di KL Easy Car Rental @ Nestville. Boleh bantu?" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Tanya WhatsApp</a>
+    <a class="button primary" href="https://wa.me/60148117695" data-wa target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Tanya WhatsApp</a>
   </div>
+  <a class="wa-float" href="https://wa.me/60148117695" data-wa target="_blank" rel="noopener noreferrer" aria-label="Hantar mesej WhatsApp kepada KL Easy Car Rental"><span class="chat-icon" aria-hidden="true"></span><span>WhatsApp</span></a>
   <dialog id="booking-dialog" aria-labelledby="summary-title">
     <form method="dialog" class="dialog-close-wrap"><button class="dialog-close" aria-label="Tutup ringkasan pertanyaan">×</button></form>
     <h2 id="summary-title">Ringkasan pertanyaan</h2>
@@ -976,7 +942,7 @@
       <div><dt>Anggaran</dt><dd id="summary-price"></dd></div>
     </dl>
     <p class="summary-note">Harga dan ketersediaan disahkan melalui WhatsApp.</p>
-    <a class="button primary" id="send-whatsapp" data-wa target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Buka WhatsApp</a>
+    <a class="button primary" id="send-whatsapp" href="https://wa.me/60148117695" data-wa target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Buka WhatsApp</a>
   </dialog>
 </body>
 </html>

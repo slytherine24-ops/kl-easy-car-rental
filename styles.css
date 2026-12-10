@@ -30,6 +30,11 @@ h2 { font-size: clamp(1.9rem, 4vw, 3.15rem); }
 .skip { position: fixed; z-index: 2; inset: 10px auto auto 10px; padding: 12px; background: #fff; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .header { background: #fff; }
+@media (min-width: 761px) {
+  /* Desktop only: sticky header; scroll-padding keeps focused items below it (WCAG 2.4.11). */
+  .header { position: sticky; top: 0; z-index: 5; }
+  html { scroll-padding-top: 80px; }
+}
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 75px; }
 .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 800; line-height: 1.14; text-decoration: none; }
 .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; font-weight: 600; }

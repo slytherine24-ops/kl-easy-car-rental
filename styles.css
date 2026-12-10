@@ -230,6 +230,8 @@ dialog p { margin-top: 7px; color: var(--muted); }
 .rate-table thead th { background: #f1f6ee; font-size: .9rem; }
 .rate-table tbody th { font-weight: 600; }
 .rate-table td { font-weight: 750; white-space: nowrap; }
+.car-price { margin-top: 6px; color: var(--muted); font-size: .92rem; }
+.car-price strong { color: var(--green); }
 .rate-note { margin-top: 9px; color: var(--muted); font-size: .82rem; }
 @media (max-width: 900px) { .rate-grid { grid-template-columns: 1fr; } }
 .perk-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }

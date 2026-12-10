@@ -68,8 +68,6 @@ form.addEventListener('submit', (event) => {
     '',
     'Boleh semak ketersediaan dan beritahu jumlah harga sewaan? Terima kasih.',
   ].join('\n');
-  const whatsapp = new URL(sendLink.href);
-  whatsapp.searchParams.set('text', message);
-  sendLink.href = whatsapp.href;
+  sendLink.href = whatsappUrl(message);
   dialog.showModal();
 });

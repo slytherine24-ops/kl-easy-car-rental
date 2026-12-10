@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
   <script src="./pricing.js" defer></script>
   <script src="./booking.js" defer></script>
 </head>
@@ -25,7 +26,7 @@
       <nav aria-label="Navigasi utama">
         <a href="#kereta">Kereta</a><a href="#cara-tempah">Cara tempah</a><a href="#ulasan">Ulasan</a><a href="#lokasi">Lokasi</a><a href="#soalan">Soalan lazim</a>
       </nav>
-      <a class="button header-chat" href="https://wa.me/60148117695?text=Salam%2C%20saya%20nak%20tanya%20tentang%20sewa%20kereta%20di%20KL%20Easy%20Car%20Rental%20%40%20Nestville.%20Boleh%20bantu%3F" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> WhatsApp</a>
+      <a class="button header-chat" data-wa data-wa-text="Salam, saya nak tanya tentang sewa kereta di KL Easy Car Rental @ Nestville. Boleh bantu?" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> WhatsApp</a>
     </div>
   </header>
   <main id="utama">
@@ -957,9 +958,12 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <div><a class="brand" href="#utama"><span class="brand-mark" aria-hidden="true">KL</span><span>KL Easy Car Rental<small>@ Nestville</small></span></a><p>Kuala Lumpur, Malaysia</p></div>
-      <div class="footer-contact"><span>Pertanyaan tempahan</span><a href="https://wa.me/60148117695" target="_blank" rel="noopener noreferrer">WhatsApp · 014-811 7695</a></div>
+      <div class="footer-contact"><span>Pertanyaan tempahan</span><a data-wa target="_blank" rel="noopener noreferrer">WhatsApp · <span data-wa-display></span></a></div>
     </div>
   </footer>
+  <div class="mobile-bar">
+    <a class="button primary" data-wa data-wa-text="Salam, saya nak tanya tentang sewa kereta di KL Easy Car Rental @ Nestville. Boleh bantu?" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Tanya WhatsApp</a>
+  </div>
   <dialog id="booking-dialog" aria-labelledby="summary-title">
     <form method="dialog" class="dialog-close-wrap"><button class="dialog-close" aria-label="Tutup ringkasan pertanyaan">×</button></form>
     <h2 id="summary-title">Ringkasan pertanyaan</h2>
@@ -972,7 +976,7 @@
       <div><dt>Anggaran</dt><dd id="summary-price"></dd></div>
     </dl>
     <p class="summary-note">Harga dan ketersediaan disahkan melalui WhatsApp.</p>
-    <a class="button primary" id="send-whatsapp" href="https://wa.me/60148117695" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Buka WhatsApp</a>
+    <a class="button primary" id="send-whatsapp" data-wa target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span> Buka WhatsApp</a>
   </dialog>
 </body>
 </html>

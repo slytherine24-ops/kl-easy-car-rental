@@ -52,12 +52,19 @@ form.addEventListener('submit', (event) => {
   document.querySelector('#summary-pickup').textContent = pickupText;
   document.querySelector('#summary-return').textContent = returnText;
 
+  const estimate = Pricing.quote(malaysiaDate(pickup.value), malaysiaDate(returnTime.value));
+  const estimateText = Pricing.describe(estimate);
+  document.querySelector('#summary-days').textContent = `${estimate.days} hari`;
+  document.querySelector('#summary-price').textContent = estimateText;
+
   const message = [
     'Salam KL Easy Car Rental @ Nestville, saya nak semak kereta sewa.',
     '',
     `Kereta: ${model}`,
     `Ambil: ${pickupText}`,
     `Pulang: ${returnText}`,
+    `Tempoh: ${estimate.days} hari`,
+    `Anggaran: ${estimateText}`,
     '',
     'Boleh semak ketersediaan dan beritahu jumlah harga sewaan? Terima kasih.',
   ].join('\n');

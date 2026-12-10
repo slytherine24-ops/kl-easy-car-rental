@@ -237,6 +237,7 @@ dialog p { margin-top: 7px; color: var(--muted); }
 .rate-table td { font-weight: 750; white-space: nowrap; }
 .car-price { margin-top: 6px; color: var(--muted); font-size: .92rem; }
 .car-price strong { color: var(--green); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .rate-note { margin-top: 9px; color: var(--muted); font-size: .82rem; }
 @media (max-width: 900px) { .rate-grid { grid-template-columns: 1fr; } }
 .perk-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }

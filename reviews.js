@@ -1,37 +1,46 @@
 'use strict';
 
-/** Masa antara slaid (ms). */
-const SLIDE_MS = 5000;
-/** Jarak minimum (px) untuk dikira sebagai leret. */
-const SWIPE_MIN_PX = 50;
+/** Kelajuan auto-tatal, kiri ke kanan (px sesaat). */
+const AUTO_SPEED_PX_PER_SEC = 30;
 
-const wrap = document.querySelector('.review-slide-wrap');
-const slides = document.querySelector('.review-slides');
+const carousel = document.querySelector('.review-carousel');
+const track = document.querySelector('.review-track');
 const toggle = document.querySelector('.review-toggle');
 const prev = document.querySelector('.review-prev');
 const next = document.querySelector('.review-next');
 const count = document.querySelector('.review-count');
-const total = slides.children.length;
+const total = track.children.length;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-let index = 0;
-let timer = null;
+let frame = null;
+let pos = 0;
+let lastTime = 0;
 let userPaused = false;
 let hovered = false;
 let focused = false;
 
+/** @returns {number} lebar satu kad termasuk jurang */
+function stepSize() {
+  const card = track.querySelector('.review-card');
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+  return card.getBoundingClientRect().width + gap;
+}
+
+/** Kemas kini kaunter: kedudukan kad pertama yang kelihatan. */
+function updateCount() {
+  const index = Math.min(total, Math.round(track.scrollLeft / stepSize()) + 1);
+  count.textContent = `${index} / ${total}`;
+}
+
 /**
- * Tunjuk slaid ke-k (bulat semula di hujung).
- * @param {number} k
+ * Tatal satu kad ke kiri (-1) atau kanan (1). Hujung kanan kembali ke awal.
+ * @param {number} dir
  */
-function go(k) {
-  index = (k + total) % total;
-  slides.style.transform = `translateX(-${index * 100}%)`;
-  count.textContent = `${index + 1} / ${total}`;
-  for (let j = 0; j < total; j += 1) {
-    slides.children[j].toggleAttribute('inert', j !== index);
-  }
-  wrap.style.height = `${slides.children[index].offsetHeight}px`;
+function move(dir) {
+  const max = track.scrollWidth - track.clientWidth;
+  const target = track.scrollLeft + dir * stepSize();
+  track.scrollTo({ left: target > max ? 0 : Math.max(0, target), behavior: 'smooth' });
+  pos = track.scrollLeft;
 }
 
 /** @returns {boolean} sama ada autoplay patut berjalan sekarang */
@@ -39,13 +48,35 @@ function shouldRun() {
   return !reducedMotion.matches && !userPaused && !hovered && !focused && !document.hidden;
 }
 
-/** Mulakan atau henti pemasa autoplay mengikut keadaan semasa. */
+/**
+ * Satu bingkai auto-tatal. Kedudukan dikira sendiri supaya langkah kecil
+ * (pecahan px) tidak hilang akibat pembundaran scrollLeft.
+ * @param {number} now timestamp rAF (ms)
+ */
+function tick(now) {
+  if (!shouldRun()) {
+    frame = null;
+    return;
+  }
+  const elapsed = lastTime ? (now - lastTime) / 1000 : 0;
+  lastTime = now;
+  if (Math.abs(track.scrollLeft - pos) > 1) pos = track.scrollLeft; // pengguna tatal sendiri
+  const max = track.scrollWidth - track.clientWidth;
+  pos += AUTO_SPEED_PX_PER_SEC * elapsed;
+  if (pos >= max) pos = 0;
+  track.scrollLeft = pos;
+  frame = requestAnimationFrame(tick);
+}
+
+/** Mulakan atau henti auto-tatal mengikut keadaan semasa. */
 function syncTimer() {
-  if (shouldRun() && timer === null) {
-    timer = setInterval(() => go(index + 1), SLIDE_MS);
-  } else if (!shouldRun() && timer !== null) {
-    clearInterval(timer);
-    timer = null;
+  if (shouldRun() && frame === null) {
+    pos = track.scrollLeft;
+    lastTime = 0;
+    frame = requestAnimationFrame(tick);
+  } else if (!shouldRun() && frame !== null) {
+    cancelAnimationFrame(frame);
+    frame = null;
   }
 }
 
@@ -53,11 +84,9 @@ function syncTimer() {
 function renderToggle() {
   const reduced = reducedMotion.matches;
   const autoOn = !reduced && !userPaused;
-  toggle.disabled = reduced;
+  toggle.hidden = reduced;
   toggle.textContent = autoOn ? 'Autoplay: Hidup' : 'Autoplay: Mati';
   toggle.setAttribute('aria-pressed', String(autoOn));
-  toggle.title = reduced ? 'Autoplay dimatikan kerana tetapan kurang gerakan pada peranti' : '';
-  wrap.setAttribute('aria-live', autoOn ? 'off' : 'polite');
 }
 
 toggle.addEventListener('click', () => {
@@ -65,21 +94,16 @@ toggle.addEventListener('click', () => {
   renderToggle();
   syncTimer();
 });
+prev.addEventListener('click', () => move(-1));
+next.addEventListener('click', () => move(1));
 
-prev.addEventListener('click', () => go(index - 1));
-next.addEventListener('click', () => go(index + 1));
+// Fokus pada kawasan kad (bukan butang) menghentikan autoplay
+track.addEventListener('focus', () => { focused = true; syncTimer(); });
+track.addEventListener('blur', () => { focused = false; syncTimer(); });
 
-// Papan kekunci: anak panah bila fokus pada kawasan slaid
-wrap.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowLeft') go(index - 1);
-  if (event.key === 'ArrowRight') go(index + 1);
-});
-// Hanya fokus pada kawasan slaid (bukan butang) menghentikan autoplay
-wrap.addEventListener('focus', () => { focused = true; syncTimer(); });
-wrap.addEventListener('blur', () => { focused = false; syncTimer(); });
-
-wrap.parentElement.addEventListener('pointerenter', () => { hovered = true; syncTimer(); });
-wrap.parentElement.addEventListener('pointerleave', () => { hovered = false; syncTimer(); });
+track.addEventListener('scroll', updateCount, { passive: true });
+carousel.addEventListener('pointerenter', () => { hovered = true; syncTimer(); });
+carousel.addEventListener('pointerleave', () => { hovered = false; syncTimer(); });
 
 document.addEventListener('visibilitychange', syncTimer);
 reducedMotion.addEventListener('change', () => {
@@ -87,18 +111,6 @@ reducedMotion.addEventListener('change', () => {
   syncTimer();
 });
 
-let dragStartX = null;
-wrap.addEventListener('pointerdown', (event) => { dragStartX = event.clientX; });
-wrap.addEventListener('pointerup', (event) => {
-  if (dragStartX === null) return;
-  const dx = event.clientX - dragStartX;
-  dragStartX = null;
-  if (Math.abs(dx) > SWIPE_MIN_PX) go(index + (dx < 0 ? 1 : -1));
-});
-wrap.addEventListener('pointercancel', () => { dragStartX = null; });
-
-window.addEventListener('resize', () => go(index));
-
-go(0);
 renderToggle();
+updateCount();
 syncTimer();

@@ -8,6 +8,10 @@ const Pricing = (() => {
   /** @type {{weekday: number, weekend: number}} kadar asas sehari (RM) */
   const BASE_RATES = Object.freeze({ weekday: 110, weekend: 120 });
 
+  /** Kadar sehari untuk hari 16–20 dan hari 21 ke atas (RM), menggantikan kadar biasa. */
+  const DAY_RATE_16_20 = 65;
+  const DAY_RATE_21_PLUS = 40;
+
   /** Diskaun mengikut tempoh sewa (hari), susunan menaik. */
   const DISCOUNT_TIERS = Object.freeze([
     { maxDays: 2, percent: 0 },
@@ -51,9 +55,20 @@ const Pricing = (() => {
     for (let i = 0; i < days; i += 1) {
       const blockStart = new Date(start.getTime() + i * DAY_MS + KL_OFFSET_MS);
       const isWeekend = WEEKEND_DAYS.includes(blockStart.getUTCDay());
-      base += isWeekend ? BASE_RATES.weekend : BASE_RATES.weekday;
+      base += dayRate(i + 1, isWeekend);
     }
     return base;
+  }
+
+  /**
+   * @param {number} dayNo nombor hari sewa, bermula 1
+   * @param {boolean} isWeekend
+   * @returns {number} kadar sehari (RM)
+   */
+  function dayRate(dayNo, isWeekend) {
+    if (dayNo > 20) return DAY_RATE_21_PLUS;
+    if (dayNo > 15) return DAY_RATE_16_20;
+    return isWeekend ? BASE_RATES.weekend : BASE_RATES.weekday;
   }
 
   /**

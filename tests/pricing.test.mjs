@@ -38,11 +38,30 @@ test('three weekday blocks get 5% off', () => {
   assert.equal(Pricing.describe(q), 'RM313.50 (diskaun 5%)');
 });
 
-test('Friday, Saturday and Sunday blocks use the weekend rate', () => {
+test('Friday is a weekday; Saturday and Sunday use the weekend rate', () => {
   // Fri 110 + Sat 120 + Sun 120 = 350, less 5%
   const q = Pricing.quote(kl('2026-12-11T00:00'), kl('2026-12-14T00:00'));
   assert.equal(q.base, 350);
   assert.equal(q.total, 332.5);
+});
+
+test('days 16-20 are RM65 each, less 35%', () => {
+  // Days 1-15 (Mon 14 Dec to Mon 28 Dec): 11 weekdays x 110 + 4 weekend days x 120 = 1690
+  // Day 16 (Tue 29 Dec): 65
+  const q = Pricing.quote(kl('2026-12-14T00:00'), kl('2026-12-30T00:00'));
+  assert.equal(q.days, 16);
+  assert.equal(q.percent, 35);
+  assert.equal(q.base, 1755);
+  assert.equal(q.total, 1140.75);
+});
+
+test('days 21 and up are RM40 each, less 45%', () => {
+  // Days 1-15: 1690; days 16-20: 5 x 65 = 325; day 21 (Sun 3 Jan): 40
+  const q = Pricing.quote(kl('2026-12-14T00:00'), kl('2027-01-04T00:00'));
+  assert.equal(q.days, 21);
+  assert.equal(q.percent, 45);
+  assert.equal(q.base, 2055);
+  assert.equal(q.total, 1130.25);
 });
 
 test('six days get 15% off', () => {

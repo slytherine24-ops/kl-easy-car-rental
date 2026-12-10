@@ -165,6 +165,7 @@ dialog p { margin-top: 7px; color: var(--muted); }
   .brand { gap: 8px; font-size: .95rem; }
   .brand-mark { width: 37px; height: 37px; flex-basis: 37px; }
   .header-chat { min-height: 39px; padding-inline: 9px; font-size: .85rem; }
+  .header nav { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
   .hero { background: linear-gradient(180deg, #0d251bf9 0%, #0d251bf5 37%, #0d251b75 62%, #10271e30 100%), url('./assets/hero.webp') 75% bottom / auto 66% no-repeat, var(--green); }
   .hero-inner { min-height: 485px; padding-block: 36px 170px; }
   .hero h1 { margin-top: 15px; font-size: clamp(2.2rem, 9.7vw, 3.3rem); }
@@ -176,7 +177,7 @@ dialog p { margin-top: 7px; color: var(--muted); }
   .booking-fields .button { margin-top: 2px; }
   .section-heading { display: block; margin-bottom: 16px; }
   .section-aside { margin-top: 7px; }
-  .section-aside br, .how h2 br { display: none; }
+  .section-aside br { display: none; }
   .fleet { padding-block: 41px 43px; }
   .fleet-grid, .how-inner, .faq, .review-grid { grid-template-columns: 1fr; gap: 17px; }
   .car-content { padding: 17px 14px 13px; }

@@ -69,6 +69,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 3.15rem); }
 .booking-fields input, .booking-fields select { width: 100%; min-width: 0; max-width: 100%; min-height: 47px; padding: 9px 11px; border: 1px solid #d4ded5; border-radius: 8px; background: #f9fbf8; color: var(--ink); font-size: 1rem; font-weight: 500; }
 .booking-fields select { appearance: none; padding-right: 33px; background-image: linear-gradient(45deg, transparent 50%, #355141 50%), linear-gradient(135deg, #355141 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .booking-fields .button { min-height: 47px; white-space: nowrap; }
+.req { color: #a23b2c; font-weight: 800; }
 .booking-panel noscript p { margin-top: 12px; }
 .fleet { padding-block: 64px 66px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }

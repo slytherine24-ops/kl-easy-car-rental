@@ -37,13 +37,13 @@
       <section class="booking-panel" aria-labelledby="booking-heading">
         <div class="booking-heading">
           <h2 id="booking-heading">Semak tarikh sewa</h2>
-          <p>Isi tarikh perjalanan untuk sediakan pertanyaan WhatsApp.</p>
+          <p>Isi tarikh perjalanan untuk sediakan pertanyaan WhatsApp. <span class="req" aria-hidden="true">*</span> wajib diisi.</p>
         </div>
         <form id="booking-form">
           <div class="booking-fields">
-            <label for="pickup">Tarikh &amp; masa ambil<input id="pickup" name="pickup" type="datetime-local" required></label>
-            <label for="return">Tarikh &amp; masa pulang<input id="return" name="return" type="datetime-local" required></label>
-            <label for="vehicle">Pilihan kereta<select id="vehicle" name="vehicle"><option value="">Mana-mana model</option><option value="axia">Perodua Axia 1.0 X</option><option value="bezza">Perodua Bezza 1.0 G</option></select></label>
+            <label for="pickup">Tarikh &amp; masa ambil <span class="req" aria-hidden="true">*</span><input id="pickup" name="pickup" type="datetime-local" required></label>
+            <label for="return">Tarikh &amp; masa pulang <span class="req" aria-hidden="true">*</span><input id="return" name="return" type="datetime-local" required></label>
+            <label for="vehicle">Pilihan kereta <span class="req" aria-hidden="true">*</span><select id="vehicle" name="vehicle" required><option value="" disabled selected>Pilih kereta</option><option value="axia">Perodua Axia 1.0 X</option><option value="bezza">Perodua Bezza 1.0 G</option></select></label>
             <button class="button primary" type="submit">Tanya ketersediaan</button>
           </div>
         </form>

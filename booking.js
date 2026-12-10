@@ -9,9 +9,32 @@ const sendLink = document.querySelector('#send-whatsapp');
 const malaysiaTime = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'short', timeStyle: 'short',
 });
-const readableTime = new Intl.DateTimeFormat('ms-MY', {
-  timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium', timeStyle: 'short',
+const readableDate = new Intl.DateTimeFormat('ms-MY', {
+  timeZone: 'Asia/Kuala_Lumpur', dateStyle: 'medium',
 });
+const klClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+
+/**
+ * @param {number} hour jam 0-23 (Malaysia)
+ * @returns {string} label waktu Bahasa Malaysia: PG (pagi), PTG (petang), MLM (malam)
+ */
+function periodLabel(hour) {
+  if (hour < 12) return 'PG';
+  if (hour < 18) return 'PTG';
+  return 'MLM';
+}
+
+/**
+ * @param {Date} date
+ * @returns {string} contoh: "11 Dis 2026, 11:54 MLM"
+ */
+function readableDateTime(date) {
+  const parts = Object.fromEntries(klClock.formatToParts(date).map((p) => [p.type, p.value]));
+  const hour = Number(parts.hour);
+  return `${readableDate.format(date)}, ${hour % 12 || 12}:${parts.minute} ${periodLabel(hour)}`;
+}
 
 function localValue(date) {
   return malaysiaTime.format(date).replace(' ', 'T');
@@ -46,8 +69,8 @@ form.addEventListener('submit', (event) => {
   if (!form.reportValidity()) return;
 
   const model = vehicle.selectedOptions[0].textContent;
-  const pickupText = readableTime.format(malaysiaDate(pickup.value));
-  const returnText = readableTime.format(malaysiaDate(returnTime.value));
+  const pickupText = readableDateTime(malaysiaDate(pickup.value));
+  const returnText = readableDateTime(malaysiaDate(returnTime.value));
   document.querySelector('#summary-car').textContent = model;
   document.querySelector('#summary-pickup').textContent = pickupText;
   document.querySelector('#summary-return').textContent = returnText;
